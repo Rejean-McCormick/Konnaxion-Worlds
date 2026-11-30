@@ -1,3 +1,7 @@
+<!-- koa-multilingual-v6-20261129:begin -->
+> **Référence de développement multilingue :** [Architecture multilingue du dépôt](docs/MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](docs/CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
+<!-- koa-multilingual-v6-20261129:end -->
+
 > **Format de fichiers canonique v3 (2026-10-16) :** voir [README_UNIVERSES_NESTED_V3.md](README_UNIVERSES_NESTED_V3.md). `Konnaxion_Worlds/universes/<universe>/worlds/<world>/` remplace le rangement global `seed-data/worlds`. Les contrats `kx-*-pack/v1`, les références exactes et l’atomicité de promotion restent inchangés.
 
 # Konnaxion_Worlds
