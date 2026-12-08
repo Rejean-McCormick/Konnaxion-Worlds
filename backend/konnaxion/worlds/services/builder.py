@@ -26,10 +26,15 @@ from .schema import (
     provision_release_schemas,
     remap_global_user_references,
     validate_clone_row_policy,
+    non_clonable_tables,
+    schema_exists,
+    _base_tables,
+    _q,
     validate_release_schemas,
     write_canary,
 )
 from .seed_packs import get_seed_pack
+from .legacy_recovery_policy import exact_private_schema_gap
 
 
 class WorldBuildError(RuntimeError):
@@ -414,6 +419,97 @@ def clone_release_state(
     reason="clone",
     target_status=WorldRelease.STATUS_READY,
 ) -> WorldRelease:
+    return _clone_release_state(source=source, target_world=target_world, actor=actor,
+                                reason=reason, target_status=target_status)
+
+
+def _assert_recovery_copy_layout(source, target, missing_tables):
+    """No schema transformation other than adding the approved absent tables."""
+    def columns(schema, table):
+        with connection.cursor() as cursor:
+            cursor.execute("""SELECT a.attname, format_type(a.atttypid, a.atttypmod), a.attnotnull,
+                                     a.attidentity, a.attgenerated
+                              FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid
+                              JOIN pg_namespace n ON n.oid=c.relnamespace
+                              WHERE n.nspname=%s AND c.relname=%s AND a.attnum>0 AND NOT a.attisdropped
+                              ORDER BY a.attnum""", [schema, table])
+            return cursor.fetchall()
+    for src, dst, additions in ((source.domain_schema, target.domain_schema, frozenset()),
+                                (source.ekoh_schema, target.ekoh_schema, missing_tables)):
+        src_tables = set(_base_tables(src))
+        dst_tables = set(_base_tables(dst))
+        if dst_tables - src_tables != additions or src_tables - dst_tables:
+            raise WorldBuildError("Recovery table sets differ beyond approved additions")
+        for table in sorted(src_tables):
+            if columns(src, table) != columns(dst, table):
+                raise WorldBuildError(f"Recovery column layout differs for {table}")
+
+
+def _align_recovery_sequences(source_schema, target_schema):
+    """Advance fresh target sequences past copied IDs and source high-water marks."""
+    with connection.cursor() as cursor:
+        for table in _base_tables(source_schema):
+            if table in non_clonable_tables():
+                continue
+            qtable = connection.ops.quote_name(table)
+            cursor.execute("""SELECT column_name FROM information_schema.columns
+                              WHERE table_schema=%s AND table_name=%s ORDER BY ordinal_position""",
+                           [source_schema, table])
+            for (column,) in cursor.fetchall():
+                qcol = connection.ops.quote_name(column)
+                src_table = f"{_q(source_schema)}.{qtable}"
+                dst_table = f"{_q(target_schema)}.{qtable}"
+                cursor.execute("SELECT pg_get_serial_sequence(%s,%s), pg_get_serial_sequence(%s,%s)",
+                               [src_table, column, dst_table, column])
+                src_seq, dst_seq = cursor.fetchone()
+                if not src_seq and not dst_seq:
+                    continue
+                if not src_seq or not dst_seq:
+                    raise WorldBuildError("Recovery sequence ownership differs")
+                cursor.execute("""SELECT n.nspname,c.relname,s.seqincrement,s.seqcycle
+                                  FROM pg_sequence s JOIN pg_class c ON c.oid=s.seqrelid
+                                  JOIN pg_namespace n ON n.oid=c.relnamespace
+                                  WHERE s.seqrelid=to_regclass(%s)""", [src_seq])
+                src_meta = cursor.fetchone()
+                cursor.execute("""SELECT n.nspname,c.relname,s.seqincrement,s.seqcycle
+                                  FROM pg_sequence s JOIN pg_class c ON c.oid=s.seqrelid
+                                  JOIN pg_namespace n ON n.oid=c.relnamespace
+                                  WHERE s.seqrelid=to_regclass(%s)""", [dst_seq])
+                dst_meta = cursor.fetchone()
+                if (not src_meta or not dst_meta or src_meta[0] != source_schema
+                        or dst_meta[0] != target_schema or src_meta[2:] != (1, False)
+                        or dst_meta[2:] != (1, False)):
+                    raise WorldBuildError("Recovery sequence is not an owned non-cycling unit sequence")
+                cursor.execute(f"SELECT last_value, is_called FROM {_q(source_schema)}.{connection.ops.quote_name(src_meta[1])}")
+                old, old_called = cursor.fetchone()
+                cursor.execute(f"SELECT last_value, is_called FROM {_q(target_schema)}.{connection.ops.quote_name(dst_meta[1])}")
+                new, new_called = cursor.fetchone()
+                cursor.execute(f"SELECT max({qcol}) FROM {dst_table}")
+                highest = cursor.fetchone()[0]
+                if highest is not None or old_called or new_called:
+                    cursor.execute("SELECT setval(to_regclass(%s),%s,true)",
+                                   [dst_seq, max(old, new, highest if highest is not None else old)])
+
+
+def recover_legacy_private_release(*, source: WorldRelease, expected_tables: frozenset[str],
+                                   expected_migrations: frozenset[str], actor=None, persona_adapter=None) -> WorldRelease:
+    """Explicit offline recovery only; original remains CURRENT, target is READY.
+
+    The host adapter must first verify the exact ledger gap, storage, media and
+    persona compatibility, a backup, and quiescence. Never call from bootstrap.
+    """
+    if source.status != WorldRelease.STATUS_CURRENT or source.world.current_release_id != source.id:
+        raise WorldBuildError("Recovery requires the exact current source release")
+    if source.persona_bridges.exists() and not callable(persona_adapter):
+        raise WorldBuildError("Recovery requires an explicit host persona adapter before copying bridged identities")
+    if (set(_base_tables(source.domain_schema)) | set(_base_tables(source.ekoh_schema))) & non_clonable_tables():
+        raise WorldBuildError("Recovery source has other non-clonable tables; owner review required")
+    return _clone_release_state(source=source, target_world=source.world, actor=actor,
+                                reason="legacy_private_schema_recovery", target_status=WorldRelease.STATUS_READY,
+                                recovery=(expected_tables, expected_migrations), persona_adapter=persona_adapter)
+
+
+def _clone_release_state(*, source, target_world, actor, reason, target_status, recovery=None, persona_adapter=None):
     if source.status not in {
         WorldRelease.STATUS_CURRENT,
         WorldRelease.STATUS_READY,
@@ -421,7 +517,13 @@ def clone_release_state(
     }:
         raise WorldBuildError(f"Source release cannot be cloned in state: {source.status}")
     source_validation = validate_release_schemas(source)
-    if not source_validation.get("ok"):
+    if recovery is not None:
+        tables, migrations = recovery
+        if (source.world_id != target_world.id or not exact_private_schema_gap(
+                source_validation, expected_tables=tables, expected_migrations=migrations,
+                non_clonable=non_clonable_tables())):
+            raise WorldBuildError("Recovery source does not match the exact private schema gap")
+    elif not source_validation.get("ok"):
         raise WorldBuildError(f"Source release failed schema validation: {source_validation}")
 
     release = create_release_record(
@@ -437,6 +539,8 @@ def clone_release_state(
     release.save(update_fields=["seed_pack_key", "seed_version", "seed_checksum", "scenario_schema_version"])
     audit(event_type="release_build_started", world=target_world, release=release, actor=actor, metadata={"clone_source": source.id})
     try:
+        if recovery is not None and (schema_exists(release.domain_schema) or schema_exists(release.ekoh_schema)):
+            raise WorldBuildError("Recovery target schemas already exist; refusing to overwrite")
         provisioning = provision_release_schemas(release)
 
         # Copy release-local schema + persona bridge state from one PostgreSQL MVCC
@@ -447,15 +551,37 @@ def clone_release_state(
             with connection.cursor() as cursor:
                 cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
             validate_clone_row_policy((source.domain_schema, source.ekoh_schema))
-            clear_schema_data(release.domain_schema)
-            clear_schema_data(release.ekoh_schema)
+            if recovery is not None:
+                if not exact_private_schema_gap(validate_release_schemas(source), expected_tables=tables,
+                                                expected_migrations=migrations, non_clonable=non_clonable_tables()):
+                    raise WorldBuildError("Recovery source changed during preparation")
+                _assert_recovery_copy_layout(source, release, tables)
+                # No CASCADE: an unexpected reference from outside the fresh
+                # schema pair must stop recovery, not truncate another owner.
+                qualified = [f"{_q(schema)}.{connection.ops.quote_name(table)}"
+                             for schema in (release.domain_schema, release.ekoh_schema)
+                             for table in _base_tables(schema)]
+                if qualified:
+                    with connection.cursor() as cursor:
+                        cursor.execute("TRUNCATE TABLE " + ", ".join(qualified) + " RESTART IDENTITY")
+            else:
+                clear_schema_data(release.domain_schema)
+                clear_schema_data(release.ekoh_schema)
             copy_schema_data(source.domain_schema, release.domain_schema)
             copy_schema_data(source.ekoh_schema, release.ekoh_schema)
             user_mapping = clone_persona_bridges(source_release=source, target_release=release)
-            remapped_domain = remap_global_user_references(release.domain_schema, user_mapping)
-            remapped_ekoh = remap_global_user_references(release.ekoh_schema, user_mapping)
+            if recovery is not None and persona_adapter is not None:
+                remapped_domain, remapped_ekoh = persona_adapter(source, release, user_mapping)
+            else:
+                if recovery is not None and user_mapping:
+                    raise WorldBuildError("Recovery requires explicit owner persona remap")
+                remapped_domain = remap_global_user_references(release.domain_schema, user_mapping)
+                remapped_ekoh = remap_global_user_references(release.ekoh_schema, user_mapping)
             assert_non_clonable_tables_empty(release.domain_schema)
             assert_non_clonable_tables_empty(release.ekoh_schema)
+            if recovery is not None:
+                _align_recovery_sequences(source.domain_schema, release.domain_schema)
+                _align_recovery_sequences(source.ekoh_schema, release.ekoh_schema)
             write_canary(
                 schema=release.domain_schema,
                 world_id=target_world.id,
@@ -483,6 +609,10 @@ def clone_release_state(
         }
         if not validation.get("ok"):
             raise WorldBuildError(f"Cloned release failed validation: {validation}")
+        if recovery is not None:
+            release.is_dirty = source.is_dirty
+            release.dirty_since = source.dirty_since
+            release.save(update_fields=["is_dirty", "dirty_since"])
         release.status = target_status
         release.validation_report_json = validation
         release.build_finished_at = timezone.now()

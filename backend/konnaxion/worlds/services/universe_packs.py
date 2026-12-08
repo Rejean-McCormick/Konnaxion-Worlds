@@ -20,6 +20,7 @@ from ..models import (
 )
 from .build_queue import enqueue_world_build_job
 from .builder import build_world_release, promote_release
+from .schema import validate_release_schemas
 from .seed_packs import (
     WORLD_PACK_CONTRACT,
     SeedPackCatalog,
@@ -455,7 +456,7 @@ def _reconcile_topology(*, pack: UniversePack, universe: Universe, worlds: dict[
 
 
 def _matching_ready_release(world: World, seed_pack) -> WorldRelease | None:
-    return (
+    ready = (
         world.releases.filter(
             seed_checksum=seed_pack.checksum,
             seed_version=seed_pack.version,
@@ -464,15 +465,23 @@ def _matching_ready_release(world: World, seed_pack) -> WorldRelease | None:
         .order_by("-release_number")
         .first()
     )
+    if ready is not None and not validate_release_schemas(ready).get("ok"):
+        raise UniversePackError(f"World {world.key} r{ready.release_number}: READY release requires maintenance; refusing automatic replacement")
+    return ready
 
 
 def _current_matches(world: World, seed_pack) -> bool:
     current = world.current_release
-    return bool(
-        current
-        and current.seed_checksum == seed_pack.checksum
-        and current.seed_version == seed_pack.version
-    )
+    matches = bool(current and current.seed_checksum == seed_pack.checksum
+                   and current.seed_version == seed_pack.version)
+    if matches and (current.status != WorldRelease.STATUS_CURRENT
+                    or current.world_id != world.id
+                    or not validate_release_schemas(current).get("ok")):
+        raise UniversePackError(
+            f"World {world.key} r{current.release_number}: matching seed but unhealthy current release; "
+            "explicit owner maintenance required; refusing automatic seed rebuild"
+        )
+    return matches
 
 
 def _apply_promotions_and_topology(
