@@ -19,11 +19,13 @@ from .personas import (
     promote_persona_bridges,
 )
 from .schema import (
+    assert_non_clonable_tables_empty,
     clear_schema_data,
     copy_schema_data,
     drop_schema,
     provision_release_schemas,
     remap_global_user_references,
+    validate_clone_row_policy,
     validate_release_schemas,
     write_canary,
 )
@@ -444,6 +446,7 @@ def clone_release_state(
         with transaction.atomic():
             with connection.cursor() as cursor:
                 cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
+            validate_clone_row_policy((source.domain_schema, source.ekoh_schema))
             clear_schema_data(release.domain_schema)
             clear_schema_data(release.ekoh_schema)
             copy_schema_data(source.domain_schema, release.domain_schema)
@@ -451,6 +454,8 @@ def clone_release_state(
             user_mapping = clone_persona_bridges(source_release=source, target_release=release)
             remapped_domain = remap_global_user_references(release.domain_schema, user_mapping)
             remapped_ekoh = remap_global_user_references(release.ekoh_schema, user_mapping)
+            assert_non_clonable_tables_empty(release.domain_schema)
+            assert_non_clonable_tables_empty(release.ekoh_schema)
             write_canary(
                 schema=release.domain_schema,
                 world_id=target_world.id,

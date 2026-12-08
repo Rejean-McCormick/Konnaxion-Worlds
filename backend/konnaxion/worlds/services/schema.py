@@ -4,8 +4,9 @@ import hashlib
 from collections import defaultdict, deque
 from functools import lru_cache
 
+from django.apps import apps
 from django.conf import settings
-from django.db import connection
+from django.db import connection, transaction
 
 from ..db import validate_schema_name
 from .provisioning import (
@@ -506,13 +507,61 @@ def clear_schema_data(schema: str) -> None:
         cursor.execute(f"TRUNCATE TABLE {qualified} RESTART IDENTITY CASCADE")
 
 
+def non_clonable_tables() -> frozenset[str]:
+    """Host models may opt out of row transfer, never of schema provisioning.
+
+    This is model-owned policy, not a caller-controlled fork option. The
+    marker applies to all clone reasons and to every release-local schema.
+    """
+    return frozenset(
+        model._meta.db_table
+        for model in apps.get_models(include_auto_created=True)
+        if getattr(model, "worlds_clone_rows", True) is False
+    )
+
+
+def validate_clone_row_policy(source_schemas: tuple[str, ...]) -> None:
+    """Reject retained tables that reference omitted release-local rows.
+
+    Check both schema planes before transfer. Do not silently drop dependent
+    business rows, remap identities, or weaken foreign-key constraints.
+    """
+    excluded = non_clonable_tables()
+    for schema in source_schemas:
+        for edge in foreign_key_targets(schema):
+            if (edge["parent_schema"] in source_schemas
+                    and edge["parent_table"] in excluded
+                    and edge["child_table"] not in excluded):
+                raise WorldSchemaNotReady(
+                    "Clone row policy conflict: retained table references a non-clonable table"
+                )
+
+
+def assert_non_clonable_tables_empty(schema: str) -> None:
+    validate_schema_name(schema)
+    for table in sorted(set(_base_tables(schema)) & non_clonable_tables()):
+        with connection.cursor() as cursor:
+            cursor.execute(
+                f"SELECT EXISTS(SELECT 1 FROM {_q(schema)}.{connection.ops.quote_name(table)})"
+            )
+            if cursor.fetchone()[0]:
+                raise WorldSchemaNotReady("Clone target contains non-clonable rows")
+
+
+@transaction.atomic
 def copy_schema_data(source_schema: str, target_schema: str) -> None:
     validate_schema_name(source_schema)
     validate_schema_name(target_schema)
-    tables = _base_tables(source_schema)
-    if not tables:
-        return
-    order = _copy_order(source_schema, tables)
+    if source_schema == target_schema:
+        raise WorldSchemaNotReady("Clone source and target must differ")
+    excluded = non_clonable_tables()
+    source_tables = set(_base_tables(source_schema))
+    target_tables = set(_base_tables(target_schema))
+    if (source_tables & excluded) - target_tables:
+        raise WorldSchemaNotReady("Clone target lacks a non-clonable table definition")
+    validate_clone_row_policy((source_schema,))
+    assert_non_clonable_tables_empty(target_schema)
+    order = _copy_order(source_schema, sorted(source_tables - excluded))
     for table in order:
         q_table = connection.ops.quote_name(table)
         with connection.cursor() as cursor:
@@ -520,6 +569,7 @@ def copy_schema_data(source_schema: str, target_schema: str) -> None:
                 f"INSERT INTO {_q(target_schema)}.{q_table} "
                 f"SELECT * FROM {_q(source_schema)}.{q_table}"
             )
+    assert_non_clonable_tables_empty(target_schema)
 
 
 def remap_global_user_references(schema: str, mapping: dict[int, int]) -> int:
