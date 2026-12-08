@@ -23,6 +23,8 @@ This matrix defines **target ownership**, not the exact migration order.
 | EkoH expertise score | World | Same person may differ across Worlds |
 | EkoH ethics context | World | Never globalized by convenience |
 | EkoH history/access/visibility | World | Disclosure remains server-side |
+| ESCO reference catalogue | Explicit global reference only | EkoH-owned, public schema; no person data |
+| EkoH private experience/competence revisions and consent | Origin WorldRelease, auxiliary schema | Host marks non-clonable; target tables empty; no automatic portability |
 | Smart Vote source binding | World | Must bind within same World |
 | Smart Vote relevance | World | World-local lens context |
 | Smart Vote reading/result | World-derived | Never mutates source |

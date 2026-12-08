@@ -265,3 +265,7 @@ Before presentation:
 
 After presentation:
 - retain live state if useful, or restore snapshot into new Release.
+
+## Private non-clonable host records
+
+Before real personal data use, update/restart every clone-capable process with the matching Worlds implementation and installed host models. A snapshot/restore does not copy non-clonable rows; a promoted cloned release starts with empty private tables. Do not assume data loss in the original release or that an old snapshot is a backup of private records. Retention, historical copies, administrative SQL exports and backup/restore of private data require separate controls; no automatic cleanup or cross-release transfer is provided. See `12_SECURITY_AND_FAILURE_MODES.md`. Use the host's focused `ekoh-validation` for regression evidence, not as a release admission verdict.

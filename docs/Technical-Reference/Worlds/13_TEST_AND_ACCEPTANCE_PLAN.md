@@ -156,7 +156,9 @@ Create A snapshot.
 Mutate A.
 Restore snapshot into new Release.
 Promote restored Release.
-Assert exact pre-mutation World state.
+Assert exact pre-mutation **clone-eligible** World state. Non-clonable host tables must exist and have zero rows in the new release; original rows remain unchanged.
+
+GC3c host regression: `konnaxion.ekoh.tests.test_ekoh_http` under the host HTTP qualification settings exercises fork, snapshot, restore, rollback, ordinary taxonomy transfer, dirty targets and cross-plane FK conflicts. The permanent KonnaxionDiag `ekoh-validation` N02 campaign passed locally in run `20261208T005331Z-035c6f17`. This is targeted host evidence, not the complete Worlds test plan.
 
 ## 15. Frontend stale-response test
 

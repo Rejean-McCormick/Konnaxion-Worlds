@@ -38,3 +38,7 @@ Ne pas assimiler des données d’exemple, des legacy world packs ou des scénar
 - `AGENTS.md` : s'il existe déjà chez le propriétaire, ses consignes priment sur ces propositions; sinon l'overlay peut en ajouter un sans remplacement.
 - `PROFIL_INGENIERIE.md` : optionnel, uniquement après exécution réelle de RepoSurveyor sur un dépôt local et accord explicite pour sa copie.
 - Le Framework Kristal v11 est un standard documentaire **facultatif** : lire le profil réellement verrouillé, sans imposer de migration.
+
+## Current private clone policy (2026-12-07)
+
+Read [`12_SECURITY_AND_FAILURE_MODES.md`](../Technical-Reference/Worlds/12_SECURITY_AND_FAILURE_MODES.md), [`04_DATA_OWNERSHIP_MATRIX.md`](../Technical-Reference/Worlds/04_DATA_OWNERSHIP_MATRIX.md), and [`private clone row policy`](../status/2026-12-07-private-clone-row-policy.md) before editing clone/snapshot/restore/rollback. The engine owns the generic model marker `worlds_clone_rows = False`; the host owns which models declare it. The November inventory above is historical. The host EkoH regression passed locally; do not infer complete Worlds or production qualification.

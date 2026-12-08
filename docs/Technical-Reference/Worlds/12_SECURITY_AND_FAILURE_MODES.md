@@ -169,3 +169,9 @@ Every isolation error should produce a structured event containing:
 - expected vs actual context.
 
 Do not automatically recover by switching to another World.
+
+## Host-owned non-clonable rows (implemented GC3c, 2026-12-07)
+
+An installed host Django model may set `worlds_clone_rows = False` on its class, not on `Meta`. The installed model registry is authoritative; callers cannot override it. `services/schema.py` and `services/builder.py` implement the generic policy for both schema planes. Provision/validate tables normally, exclude their rows from `INSERT SELECT`, check target emptiness before and after copy/persona remapping, and fail closed on retained-table FKs to excluded tables (including cross-plane conflicts). Existing unmarked tables retain ordinary clone behavior. No DDL or source deletion. Fork, snapshot, restore and rollback use `clone_release_state`; promotion of an already existing release is not a clone.
+
+Konnaxion marks its three private EkoH models and refuses private dossier access with an unsupported Worlds engine. All clone-capable processes must load updated engine and host model registry before real private use. No purge of historical copies, external export/backup sanitization, or automatic personal data portability. See [policy note](../../status/2026-12-07-private-clone-row-policy.md). Operator-local EkoH campaign passed the physical clone tests on 2026-12-07; no full Worlds release verdict inferred.

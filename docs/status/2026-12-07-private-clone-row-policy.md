@@ -20,3 +20,7 @@ system; external database dumps and historical copies need separate controls.
 Every process performing clones must run the updated Worlds source and
 installed host models. EkoH integration tests in the host exercise real
 PostgreSQL clone paths and direct physical counts.
+
+## Operator qualification / closeout
+
+KonnaxionDiag v4.2.5 `ekoh-validation` run `20261208T005331Z-035c6f17` (2026-12-07 evening America/Toronto) passed N00/N02/N03/N04; N02 took 166.4 s and includes the two real physical clone scenarios in the host. This establishes the tested host policy behavior, not a separate full Worlds suite or production release qualification. No additional code or version/lock changes in GC4. The canonical specification, ownership matrix, failure modes, test plan and operations runbook now reflect this policy.

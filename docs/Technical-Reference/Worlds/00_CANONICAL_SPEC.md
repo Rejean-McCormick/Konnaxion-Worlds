@@ -150,7 +150,7 @@ A **Seed Pack** is a Konnaxion Worlds build input. It is not a Kristal v6 `krist
 
 A **WorldRelease** is a Konnaxion Worlds runtime/data generation. It is not a Kristal v6 state revision/exchange artifact or a Kristall crystallization record.
 
-A **Snapshot** is a Konnaxion Worlds runtime-state capture. It is not a Kristal v6 `kristal_state` or a Kristall Surface/projection.
+A **Snapshot** is a Konnaxion Worlds runtime-state capture of clone-eligible rows. It is not a complete backup of host-private non-clonable data, a Kristal v6 `kristal_state` or a Kristall Surface/projection. See the host-owned row policy in `12_SECURITY_AND_FAILURE_MODES.md`.
 
 Any bridge between these artifact families MUST use an explicit Interaction Kernel/Profile contract, preserve each system's identity and ownership semantics, and follow the additive v7 rules in `23_KRISTAL_V7_BOUNDARY.md` plus the retained v6 portable-state rules in `22_KRISTAL_V6_BOUNDARY.md`.
 
