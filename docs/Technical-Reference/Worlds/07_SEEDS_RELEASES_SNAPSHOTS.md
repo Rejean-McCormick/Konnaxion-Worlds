@@ -189,3 +189,15 @@ The UI and API must state which operation is being performed.
 ## 11. Universe composition
 
 World Seed Packs remain the lifecycle artifact for isolated WorldReleases. Multi-World installation/composition uses `kx-universe-pack/v1` as documented in `21_UNIVERSE_PACKS.md`. A Universe Pack references exact World Pack versions; it never merges their schemas or business data.
+
+<!-- operations-documentary-03-20261211:begin -->
+## 12. Organisation-operations — candidate recovery boundary (2026-12-11)
+
+This is a proposed use case for review; sections 1–11 and the current host private-row marker policy remain authoritative. In particular the [private clone row policy](../../status/2026-12-07-private-clone-row-policy.md) narrows the meaning of Snapshot completeness. A seed, WorldRelease, lifecycle Snapshot, private disaster-recovery backup and Kristal State are different objects. The Kristal design neither changes lifecycle semantics nor grants any new operation.
+
+For an authorized semantic export, pin the instance identity, Universe, World, exact WorldRelease, owner scope, source revision and observed migration/seed provenance. Resolve the release before reading, and require a coherent read point across relevant planes; fail on scope change. Derived indices and public reference catalogues are not private state. Do not copy the global catalogue into each release. An immutable artifact reference must not be resolved through a later current-release alias.
+
+For the candidate private recovery linkage, record the exact recovery scope, consistency point, version/compatibility evidence, required control-plane and domain/auxiliary dependencies and media policy under the responsible owner. A lifecycle Snapshot intentionally excludes host models marked `worlds_clone_rows = False`; it is not a complete backup of those private rows. A Kristal export/import must never be used to bypass that policy by inserting private rows into a new or different release, including a clone, fork, snapshot restore or rollback. A distinct disaster-recovery policy for non-clonable data, retaining original ownership and release identity, is OPEN; no exception, restoration recipe or activation authorization is granted here. Preserve the separate active-release repair procedure and its pins; no seed rebuild or promotion to repair private schema.
+
+Acceptance candidate: two isolated synthetic Worlds with exact release provenance, negative cross-scope/clone cases, missing dependency and mismatched migration refusal, integrity of both schema planes and explicit evidence of excluded private rows. Any separately approved disaster-recovery drill must be isolated and compatible, with no production pointer changes. See [security and failure modes](12_SECURITY_AND_FAILURE_MODES.md) and [v7 boundary](23_KRISTAL_V7_BOUNDARY.md).
+<!-- operations-documentary-03-20261211:end -->

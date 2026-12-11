@@ -2,6 +2,12 @@
 
 # Operations Runbook
 
+<!-- ekoh-local-20261210:begin -->
+## Local active release schema repair (2026-12-10)
+
+See [reviewed repair operations and evidence](../../status/2026-12-10-active-release-repair.md) for the scoped auxiliary upgrade and the separately qualified historical 44-release plan. Neither is a generic migrate-all instruction. Plan in read-only mode, qualify a copy, explicitly select the active release, preserve IDs and validate within a transaction. Do not manipulate canaries manually or promote a seed build to replace user working data. No effect on published delivery pins.
+<!-- ekoh-local-20261210:end -->
+
 ## 0. Production deployment target — one stack, ~120 Worlds
 
 Initial production objective:

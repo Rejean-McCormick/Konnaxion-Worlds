@@ -5,6 +5,10 @@
 <!-- kOA Doc Server · Docs IA · lot 03 · projet : Konnaxion_Worlds · proposition dérivée à valider -->
 # Navigation IA — Konnaxion_Worlds
 
+<!-- ekoh-local-20261210:begin -->
+**Active release repair (10 December 2026):** read the [bounded EkoH / historical release maintenance note](../status/2026-12-10-active-release-repair.md) before dealing with missing auxiliary tables or legacy CITE-F/reference fingerprints. Never promote a seed rebuild merely to repair an active schema. The host private clone marker policy remains in force.
+<!-- ekoh-local-20261210:end -->
+
 **Objet constaté :** Dépôt de modèles et d’instances Universe/World Konnaxion avec packs de semences et backend.
 
 **Frontière de responsabilité :** Un Seed Pack est une entrée immuable; un build produit un WorldRelease distinct; la sélection d’un World ne réinitialise pas les données.
@@ -42,3 +46,9 @@ Ne pas assimiler des données d’exemple, des legacy world packs ou des scénar
 ## Current private clone policy (2026-12-07)
 
 Read [`12_SECURITY_AND_FAILURE_MODES.md`](../Technical-Reference/Worlds/12_SECURITY_AND_FAILURE_MODES.md), [`04_DATA_OWNERSHIP_MATRIX.md`](../Technical-Reference/Worlds/04_DATA_OWNERSHIP_MATRIX.md), and [`private clone row policy`](../status/2026-12-07-private-clone-row-policy.md) before editing clone/snapshot/restore/rollback. The engine owns the generic model marker `worlds_clone_rows = False`; the host owns which models declare it. The November inventory above is historical. The host EkoH regression passed locally; do not infer complete Worlds or production qualification.
+
+<!-- operations-documentary-03-20261211:begin -->
+## Organisation-operations — candidate review route (2026-12-11)
+
+Read [07_SEEDS_RELEASES_SNAPSHOTS.md](../Technical-Reference/Worlds/07_SEEDS_RELEASES_SNAPSHOTS.md). Read the current private clone policy and active-release repair note first; no Kristal-derived lifecycle or private-row transfer authority. This is a documentary design, not an adopted contract or new qualified capability.
+<!-- operations-documentary-03-20261211:end -->

@@ -1,5 +1,9 @@
 # Host-owned non-clonable row policy
 
+<!-- ekoh-local-20261210:begin -->
+**Operational follow-up (2026-12-10):** [active-release repair note](2026-12-10-active-release-repair.md). The clone-row policy is unchanged; historical active-release schema repair is a separate operation, not a clone or promotion.
+<!-- ekoh-local-20261210:end -->
+
 Worlds owns schema creation and release state copying. A host Django model
 may declare `worlds_clone_rows = False` on its class (not on `Meta`). The
 installed model registry is the policy source; callers cannot override it.
