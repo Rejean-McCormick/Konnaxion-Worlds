@@ -1,0 +1,294 @@
+{
+  "schema_version": "ethikos-demo-scenario/v3",
+  "scenario_key": "ksm-news-evidence",
+  "scenario_title": "Journalisme — une information qui conserve ses racines",
+  "mode": "replace_scenario",
+  "metadata": {
+    "description": "Des journalistes comparent des sources institutionnelles, des témoignages et des vidéos. Ils distinguent les faits établis, les affirmations et les interprétations. Une source corrigée déclenche des demandes de révision des publications dépendantes. Le reportage sur la performance de Jérémie peut servir d’exemple, sans partage automatique de données entre Worlds.",
+    "language": "fr",
+    "world_key": "ksm-news-evidence",
+    "universe_key": "koali-scenario-mosaic",
+    "simulation": true,
+    "simulation_only": true,
+    "persona_contract": "kx-world-personas/v1",
+    "persona_projection": {
+      "mode": "identity_binding_only",
+      "epistemic_authority": "external"
+    },
+    "actor_profiles": {
+      "ksm-news-evidence-a01": {
+        "persona_type": "simulated_person",
+        "account_type": "human",
+        "is_klone": true,
+        "simulation_eligible": true,
+        "external_referents": {
+          "scenario_actor_ref": "ksm-news-evidence-a01"
+        },
+        "knowledge_projection": {
+          "authority": "synthetic_scenario_only",
+          "runtime_pack_required_for_epistemic_claims": true
+        }
+      },
+      "ksm-news-evidence-a02": {
+        "persona_type": "simulated_person",
+        "account_type": "human",
+        "is_klone": true,
+        "simulation_eligible": true,
+        "external_referents": {
+          "scenario_actor_ref": "ksm-news-evidence-a02"
+        },
+        "knowledge_projection": {
+          "authority": "synthetic_scenario_only",
+          "runtime_pack_required_for_epistemic_claims": true
+        }
+      },
+      "ksm-news-evidence-a03": {
+        "persona_type": "simulated_person",
+        "account_type": "human",
+        "is_klone": true,
+        "simulation_eligible": true,
+        "external_referents": {
+          "scenario_actor_ref": "ksm-news-evidence-a03"
+        },
+        "knowledge_projection": {
+          "authority": "synthetic_scenario_only",
+          "runtime_pack_required_for_epistemic_claims": true
+        }
+      },
+      "ksm-news-evidence-a04": {
+        "persona_type": "simulated_person",
+        "account_type": "human",
+        "is_klone": true,
+        "simulation_eligible": true,
+        "external_referents": {
+          "scenario_actor_ref": "ksm-news-evidence-a04"
+        },
+        "knowledge_projection": {
+          "authority": "synthetic_scenario_only",
+          "runtime_pack_required_for_epistemic_claims": true
+        }
+      }
+    },
+    "checkpoint_policy": "Static narrative review; not runtime state or attestations.",
+    "kristal_source": {
+      "state_ref": "urn:kristal:state:ksm-news-evidence",
+      "state_commitment": {
+        "profile": "kristal.state-commitment/jcs-sha256-v1",
+        "digest": "sha256:5bbf6baed98b7afc9447eac294eb3625a2a076f445a64127926f63f38d12cd08"
+      },
+      "artifact_id": "urn:kristal:state:ksm-news-evidence:scenario",
+      "artifact_commitment": {
+        "profile": "kristal.logical/jcs-sha256-v1",
+        "digest": "sha256:45be8a3e6f136ce6fad59bc6ffacb0232a9443f5a58826896dfd46abe128f58c"
+      },
+      "logical_contract": {
+        "id": "koali.scenario-mosaic.world",
+        "version": "1.0-candidate"
+      },
+      "collection_commitment": {
+        "profile": "kristal.state-commitment/jcs-sha256-v1",
+        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+      },
+      "source_revision": "0.5.0"
+    },
+    "classification": {
+      "primary_archetype": "ARK-16",
+      "usage_profiles": [
+        "PRF-21"
+      ],
+      "supporting_archetypes": [
+        "ARK-14",
+        "ARK-19",
+        "ARK-11"
+      ],
+      "organization": "single",
+      "assembly": "dossier-depositions",
+      "classification_authority": "descriptive_only"
+    },
+    "knowledge_references": [
+      {
+        "slug": "media",
+        "title": "Media",
+        "state_ref": "urn:kristal:state:media",
+        "state_logical_commitment": {
+          "profile": "kristal.state-commitment/jcs-sha256-v1",
+          "digest": "sha256:b59301b5cfe23c97feefdcaacc19917d2352738d8e7256265d6d77b76285b94e"
+        },
+        "surface_digest": "sha256:c063192ce751f4e63c82b1f9ecf7d004368d499351894a2cf73a0fe925b4ac79",
+        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+        "availability": "verified_hosted_surface_bytes",
+        "authority": "context_only"
+      }
+    ],
+    "knowledge_gaps": [
+      "Independent source verification and editorial decision."
+    ]
+  },
+  "actors": [
+    {
+      "key": "ksm-news-evidence-a01",
+      "username": "demo_ksm_news_evidence_01",
+      "display_name": "Émilie",
+      "email": "demo_ksm_news_evidence_01@example.test",
+      "role": "journaliste",
+      "is_ethikos_elite": false
+    },
+    {
+      "key": "ksm-news-evidence-a02",
+      "username": "demo_ksm_news_evidence_02",
+      "display_name": "Marc",
+      "email": "demo_ksm_news_evidence_02@example.test",
+      "role": "citoyen",
+      "is_ethikos_elite": false
+    },
+    {
+      "key": "ksm-news-evidence-a03",
+      "username": "demo_ksm_news_evidence_03",
+      "display_name": "Anne",
+      "email": "demo_ksm_news_evidence_03@example.test",
+      "role": "responsable de source",
+      "is_ethikos_elite": false
+    },
+    {
+      "key": "ksm-news-evidence-a04",
+      "username": "demo_ksm_news_evidence_04",
+      "display_name": "Simon",
+      "email": "demo_ksm_news_evidence_04@example.test",
+      "role": "réviseur",
+      "is_ethikos_elite": false
+    }
+  ],
+  "categories": [
+    {
+      "key": "ksm-news-evidence",
+      "name": "Journalisme — une information qui conserve ses racines",
+      "description": "Récit synthétique à examiner; aucun fait réel."
+    }
+  ],
+  "topics": [
+    {
+      "key": "ksm-news-evidence-t0",
+      "title": "[DEMO] T0 — Une information institutionnelle",
+      "description": "Scène fictive : T0 sources. Dialogue scénarisé, non preuve ni résultat runtime.",
+      "status": "open",
+      "category": "ksm-news-evidence"
+    },
+    {
+      "key": "ksm-news-evidence-t1",
+      "title": "[DEMO] T1 — La publication",
+      "description": "Scène fictive : T1 publication. Dialogue scénarisé, non preuve ni résultat runtime.",
+      "status": "open",
+      "category": "ksm-news-evidence"
+    },
+    {
+      "key": "ksm-news-evidence-t2",
+      "title": "[DEMO] T2 — La source est corrigée",
+      "description": "Scène fictive : T2 correction de source. Dialogue scénarisé, non preuve ni résultat runtime.",
+      "status": "open",
+      "category": "ksm-news-evidence"
+    },
+    {
+      "key": "ksm-news-evidence-t3",
+      "title": "[DEMO] T3 — Demande de revue",
+      "description": "Scène fictive : T3 demande de revue. Dialogue scénarisé, non preuve ni résultat runtime.",
+      "status": "open",
+      "category": "ksm-news-evidence"
+    },
+    {
+      "key": "ksm-news-evidence-t4",
+      "title": "[DEMO] T4 — Une rectification visible",
+      "description": "Scène fictive : T4 rectification. Dialogue scénarisé, non preuve ni résultat runtime.",
+      "status": "open",
+      "category": "ksm-news-evidence"
+    }
+  ],
+  "arguments": [
+    {
+      "key": "ksm-news-evidence-t0-a",
+      "topic": "ksm-news-evidence-t0",
+      "actor": "ksm-news-evidence-a03",
+      "side": "neutral",
+      "content": "Notre organisme publie une version identifiée de ses informations."
+    },
+    {
+      "key": "ksm-news-evidence-t0-b",
+      "topic": "ksm-news-evidence-t0",
+      "actor": "ksm-news-evidence-a01",
+      "side": "neutral",
+      "content": "La reconnaissance d’une source ne vaut pas vérité universelle."
+    },
+    {
+      "key": "ksm-news-evidence-t1-a",
+      "topic": "ksm-news-evidence-t1",
+      "actor": "ksm-news-evidence-a01",
+      "side": "neutral",
+      "content": "Je sépare faits, témoignages et interprétations."
+    },
+    {
+      "key": "ksm-news-evidence-t1-b",
+      "topic": "ksm-news-evidence-t1",
+      "actor": "ksm-news-evidence-a02",
+      "side": "neutral",
+      "content": "Je souhaite retrouver les sources citées."
+    },
+    {
+      "key": "ksm-news-evidence-t2-a",
+      "topic": "ksm-news-evidence-t2",
+      "actor": "ksm-news-evidence-a03",
+      "side": "neutral",
+      "content": "Une correction est publiée sans effacer l’historique."
+    },
+    {
+      "key": "ksm-news-evidence-t2-b",
+      "topic": "ksm-news-evidence-t2",
+      "actor": "ksm-news-evidence-a04",
+      "side": "neutral",
+      "content": "Identifions les publications qui en dépendent."
+    },
+    {
+      "key": "ksm-news-evidence-t3-a",
+      "topic": "ksm-news-evidence-t3",
+      "actor": "ksm-news-evidence-a01",
+      "side": "neutral",
+      "content": "Je veux examiner les conséquences avant de corriger mon article."
+    },
+    {
+      "key": "ksm-news-evidence-t3-b",
+      "topic": "ksm-news-evidence-t3",
+      "actor": "ksm-news-evidence-a04",
+      "side": "neutral",
+      "content": "Une dépendance ne veut pas dire que toutes les affirmations deviennent fausses."
+    },
+    {
+      "key": "ksm-news-evidence-t4-a",
+      "topic": "ksm-news-evidence-t4",
+      "actor": "ksm-news-evidence-a02",
+      "side": "neutral",
+      "content": "Je veux voir ce qui a changé et pourquoi."
+    },
+    {
+      "key": "ksm-news-evidence-t4-b",
+      "topic": "ksm-news-evidence-t4",
+      "actor": "ksm-news-evidence-a01",
+      "side": "neutral",
+      "content": "Je publie une rectification avec sa provenance."
+    }
+  ],
+  "argument_sources": [
+    {
+      "key": "ksm-news-evidence-context-media",
+      "argument": "ksm-news-evidence-t0-a",
+      "title": "Media",
+      "citation_text": "urn:kristal:state:media | sha256:c063192ce751f4e63c82b1f9ecf7d004368d499351894a2cf73a0fe925b4ac79",
+      "note": "Kristal de contexte : intégrité de la surface vérifiée, aucune preuve du scénario ni validation de son autorité."
+    }
+  ],
+  "stances": [],
+  "consultations": [],
+  "consultation_votes": [],
+  "impact_items": [],
+  "ekoh_profiles": [],
+  "consultation_relevance": [],
+  "topic_relevance": [],
+  "reading_exclusions": []
+}

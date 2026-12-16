@@ -227,3 +227,7 @@ python manage.py worlds_gc --frozen --keep-frozen 0 --execute
 ```
 
 The default remains atomic Universe promotion. On a hard provider storage quota, enough free headroom must exist to hold all new target release schemas alongside the currently promoted releases until that final atomic promotion occurs.
+
+
+<!-- ekoh-cloture-20261215 -->
+- [EkoH/FakePlant — état de qualification du 15 décembre 2026](docs/Technical-Reference/Worlds/EKOH_CLOTURE_2026-12-15.md)

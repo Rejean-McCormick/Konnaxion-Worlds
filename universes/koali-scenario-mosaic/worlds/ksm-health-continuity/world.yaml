@@ -1,0 +1,42 @@
+{
+  "world_contract": "kx-world-pack/v1",
+  "world_key": "ksm-health-continuity",
+  "title": "MediKristal — une médecine augmentée par la connaissance",
+  "description": "Les professionnels examinent des observations, hypothèses, examens et contre-indications dans un modèle structuré issu de références reconnues. Ils peuvent consulter les connaissances ou utiliser des processus qualifiés orchestrés par Orgo. Les échanges minimisent les identités civiles et distinguent les observations des conclusions; les professionnels gardent l’autorité clinique.",
+  "pack_version": "0.5.0",
+  "requires": {
+    "ethikos_scenario_schema": "ethikos-demo-scenario/v3",
+    "host_contracts": [
+      "kx-world-personas/v1"
+    ]
+  },
+  "scenarios": [
+    "scenarios/mosaic.json"
+  ],
+  "metadata": {
+    "language": "fr",
+    "synthetic": true,
+    "release_status": "candidate",
+    "kristal_source": {
+      "state_ref": "urn:kristal:state:ksm-health-continuity",
+      "state_commitment": {
+        "profile": "kristal.state-commitment/jcs-sha256-v1",
+        "digest": "sha256:33d8815ffe6c200910ed985cdaec60e4990dd3db567bf0ab477162e2ba297aa8"
+      },
+      "artifact_id": "urn:kristal:state:ksm-health-continuity:scenario",
+      "artifact_commitment": {
+        "profile": "kristal.logical/jcs-sha256-v1",
+        "digest": "sha256:7646adef6be880b61b5d8d28780e5acc768e95b4ef1e40b1b3ab6498e0dd5529"
+      },
+      "logical_contract": {
+        "id": "koali.scenario-mosaic.world",
+        "version": "1.0-candidate"
+      },
+      "collection_commitment": {
+        "profile": "kristal.state-commitment/jcs-sha256-v1",
+        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+      },
+      "source_revision": "0.5.0"
+    }
+  }
+}

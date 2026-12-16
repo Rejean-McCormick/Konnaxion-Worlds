@@ -1,0 +1,293 @@
+{
+  "schema_version": "ethikos-demo-scenario/v3",
+  "scenario_key": "ksm-police-ops",
+  "scenario_title": "PoliceOps — un policier mieux informé",
+  "mode": "replace_scenario",
+  "metadata": {
+    "description": "Lors d’un contrôle routier simulé, un policier consulte les dispositions et procédures applicables, leurs exceptions et leurs versions. Il explique les droits du citoyen dans une langue qualifiée, imprime les textes pertinents et prépare un rapport à réviser. Une recherche locale reste disponible sans IA générative.",
+    "language": "fr",
+    "world_key": "ksm-police-ops",
+    "universe_key": "koali-scenario-mosaic",
+    "simulation": true,
+    "simulation_only": true,
+    "persona_contract": "kx-world-personas/v1",
+    "persona_projection": {
+      "mode": "identity_binding_only",
+      "epistemic_authority": "external"
+    },
+    "actor_profiles": {
+      "ksm-police-ops-a01": {
+        "persona_type": "simulated_person",
+        "account_type": "human",
+        "is_klone": true,
+        "simulation_eligible": true,
+        "external_referents": {
+          "scenario_actor_ref": "ksm-police-ops-a01"
+        },
+        "knowledge_projection": {
+          "authority": "synthetic_scenario_only",
+          "runtime_pack_required_for_epistemic_claims": true
+        }
+      },
+      "ksm-police-ops-a02": {
+        "persona_type": "simulated_person",
+        "account_type": "human",
+        "is_klone": true,
+        "simulation_eligible": true,
+        "external_referents": {
+          "scenario_actor_ref": "ksm-police-ops-a02"
+        },
+        "knowledge_projection": {
+          "authority": "synthetic_scenario_only",
+          "runtime_pack_required_for_epistemic_claims": true
+        }
+      },
+      "ksm-police-ops-a03": {
+        "persona_type": "simulated_person",
+        "account_type": "human",
+        "is_klone": true,
+        "simulation_eligible": true,
+        "external_referents": {
+          "scenario_actor_ref": "ksm-police-ops-a03"
+        },
+        "knowledge_projection": {
+          "authority": "synthetic_scenario_only",
+          "runtime_pack_required_for_epistemic_claims": true
+        }
+      },
+      "ksm-police-ops-a04": {
+        "persona_type": "simulated_person",
+        "account_type": "human",
+        "is_klone": true,
+        "simulation_eligible": true,
+        "external_referents": {
+          "scenario_actor_ref": "ksm-police-ops-a04"
+        },
+        "knowledge_projection": {
+          "authority": "synthetic_scenario_only",
+          "runtime_pack_required_for_epistemic_claims": true
+        }
+      }
+    },
+    "checkpoint_policy": "Static narrative review; not runtime state or attestations.",
+    "kristal_source": {
+      "state_ref": "urn:kristal:state:ksm-police-ops",
+      "state_commitment": {
+        "profile": "kristal.state-commitment/jcs-sha256-v1",
+        "digest": "sha256:1001bea23510085a3ee67d84a6bedb56b5372bf96316c4b9b027dcb2090e7b77"
+      },
+      "artifact_id": "urn:kristal:state:ksm-police-ops:scenario",
+      "artifact_commitment": {
+        "profile": "kristal.logical/jcs-sha256-v1",
+        "digest": "sha256:bb2c70c607011ce40ee9789bcad0066c65691c302fd02ef6f2a4ea36f8048a4d"
+      },
+      "logical_contract": {
+        "id": "koali.scenario-mosaic.world",
+        "version": "1.0-candidate"
+      },
+      "collection_commitment": {
+        "profile": "kristal.state-commitment/jcs-sha256-v1",
+        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+      },
+      "source_revision": "0.5.0"
+    },
+    "classification": {
+      "primary_archetype": "ARK-04",
+      "usage_profiles": [
+        "PRF-16"
+      ],
+      "supporting_archetypes": [
+        "ARK-14",
+        "ARK-11"
+      ],
+      "organization": "single",
+      "assembly": "operations-protocoles",
+      "classification_authority": "descriptive_only"
+    },
+    "knowledge_references": [
+      {
+        "slug": "policeops",
+        "title": "PoliceOps",
+        "state_ref": "urn:kristal:state:policeops",
+        "state_logical_commitment": {
+          "profile": "kristal.state-commitment/jcs-sha256-v1",
+          "digest": "sha256:46b7848a7c82b0a98f735fe993dcfab545d50f47ce44f1c8bc5ab2875f9f3ca1"
+        },
+        "surface_digest": "sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+        "availability": "verified_hosted_surface_bytes",
+        "authority": "context_only"
+      }
+    ],
+    "knowledge_gaps": [
+      "Exact current legal rules and jurisdiction not established by this association."
+    ]
+  },
+  "actors": [
+    {
+      "key": "ksm-police-ops-a01",
+      "username": "demo_ksm_police_ops_01",
+      "display_name": "Alex",
+      "email": "demo_ksm_police_ops_01@example.test",
+      "role": "policier",
+      "is_ethikos_elite": false
+    },
+    {
+      "key": "ksm-police-ops-a02",
+      "username": "demo_ksm_police_ops_02",
+      "display_name": "Lina",
+      "email": "demo_ksm_police_ops_02@example.test",
+      "role": "citoyenne allophone",
+      "is_ethikos_elite": false
+    },
+    {
+      "key": "ksm-police-ops-a03",
+      "username": "demo_ksm_police_ops_03",
+      "display_name": "Sophie",
+      "email": "demo_ksm_police_ops_03@example.test",
+      "role": "superviseure",
+      "is_ethikos_elite": false
+    },
+    {
+      "key": "ksm-police-ops-a04",
+      "username": "demo_ksm_police_ops_04",
+      "display_name": "Éric",
+      "email": "demo_ksm_police_ops_04@example.test",
+      "role": "réviseur juridique",
+      "is_ethikos_elite": false
+    }
+  ],
+  "categories": [
+    {
+      "key": "ksm-police-ops",
+      "name": "PoliceOps — un policier mieux informé",
+      "description": "Récit synthétique à examiner; aucun fait réel."
+    }
+  ],
+  "topics": [
+    {
+      "key": "ksm-police-ops-t0",
+      "title": "[DEMO] T0 — Un contrôle routier ordinaire",
+      "description": "Scène fictive : T0 contexte. Dialogue scénarisé, non preuve ni résultat runtime.",
+      "status": "open",
+      "category": "ksm-police-ops"
+    },
+    {
+      "key": "ksm-police-ops-t1",
+      "title": "[DEMO] T1 — Recherche sourcée",
+      "description": "Scène fictive : T1 recherche sourcée. Dialogue scénarisé, non preuve ni résultat runtime.",
+      "status": "open",
+      "category": "ksm-police-ops"
+    },
+    {
+      "key": "ksm-police-ops-t2",
+      "title": "[DEMO] T2 — Vérification de portée",
+      "description": "Scène fictive : T2 vérification de portée. Dialogue scénarisé, non preuve ni résultat runtime.",
+      "status": "open",
+      "category": "ksm-police-ops"
+    },
+    {
+      "key": "ksm-police-ops-t3",
+      "title": "[DEMO] T3 — Un document citoyen",
+      "description": "Scène fictive : T3 impression. Dialogue scénarisé, non preuve ni résultat runtime.",
+      "status": "open",
+      "category": "ksm-police-ops"
+    },
+    {
+      "key": "ksm-police-ops-t4",
+      "title": "[DEMO] T4 — Rapport révisé",
+      "description": "Scène fictive : T4 rapport révisé. Dialogue scénarisé, non preuve ni résultat runtime.",
+      "status": "open",
+      "category": "ksm-police-ops"
+    }
+  ],
+  "arguments": [
+    {
+      "key": "ksm-police-ops-t0-a",
+      "topic": "ksm-police-ops-t0",
+      "actor": "ksm-police-ops-a01",
+      "side": "neutral",
+      "content": "Je veux expliquer le motif de l’intervention clairement."
+    },
+    {
+      "key": "ksm-police-ops-t0-b",
+      "topic": "ksm-police-ops-t0",
+      "actor": "ksm-police-ops-a02",
+      "side": "neutral",
+      "content": "Je comprends mal le français; j’aimerais une explication dans ma langue."
+    },
+    {
+      "key": "ksm-police-ops-t1-a",
+      "topic": "ksm-police-ops-t1",
+      "actor": "ksm-police-ops-a04",
+      "side": "neutral",
+      "content": "Une réponse doit citer le texte, sa version et ses conditions."
+    },
+    {
+      "key": "ksm-police-ops-t1-b",
+      "topic": "ksm-police-ops-t1",
+      "actor": "ksm-police-ops-a01",
+      "side": "neutral",
+      "content": "Je veux distinguer ce que j’observe de ce qui reste à vérifier."
+    },
+    {
+      "key": "ksm-police-ops-t2-a",
+      "topic": "ksm-police-ops-t2",
+      "actor": "ksm-police-ops-a03",
+      "side": "neutral",
+      "content": "La règle doit être applicable au lieu et aux circonstances."
+    },
+    {
+      "key": "ksm-police-ops-t2-b",
+      "topic": "ksm-police-ops-t2",
+      "actor": "ksm-police-ops-a04",
+      "side": "neutral",
+      "content": "Si une référence n’est pas qualifiée, ne pas l’imprimer comme certitude."
+    },
+    {
+      "key": "ksm-police-ops-t3-a",
+      "topic": "ksm-police-ops-t3",
+      "actor": "ksm-police-ops-a02",
+      "side": "neutral",
+      "content": "Je souhaite conserver une copie que je peux relire."
+    },
+    {
+      "key": "ksm-police-ops-t3-b",
+      "topic": "ksm-police-ops-t3",
+      "actor": "ksm-police-ops-a01",
+      "side": "neutral",
+      "content": "Je prépare un document informatif, distinct d’un constat."
+    },
+    {
+      "key": "ksm-police-ops-t4-a",
+      "topic": "ksm-police-ops-t4",
+      "actor": "ksm-police-ops-a03",
+      "side": "neutral",
+      "content": "Le rapport doit séparer les faits et les qualifications."
+    },
+    {
+      "key": "ksm-police-ops-t4-b",
+      "topic": "ksm-police-ops-t4",
+      "actor": "ksm-police-ops-a02",
+      "side": "neutral",
+      "content": "Je veux savoir comment demander une rectification."
+    }
+  ],
+  "argument_sources": [
+    {
+      "key": "ksm-police-ops-context-policeops",
+      "argument": "ksm-police-ops-t0-a",
+      "title": "PoliceOps",
+      "citation_text": "urn:kristal:state:policeops | sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+      "note": "Kristal de contexte : intégrité de la surface vérifiée, aucune preuve du scénario ni validation de son autorité."
+    }
+  ],
+  "stances": [],
+  "consultations": [],
+  "consultation_votes": [],
+  "impact_items": [],
+  "ekoh_profiles": [],
+  "consultation_relevance": [],
+  "topic_relevance": [],
+  "reading_exclusions": []
+}
