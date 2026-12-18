@@ -971,7 +971,10 @@ class WorldManager(tk.Tk):
             self.pack_tree.delete(item)
         for pack in data.get("packs", []):
             iid = f"{pack['key']}@{pack['version']}"
-            self.pack_tree.insert("", "end", iid=iid, text=pack["title"], values=(pack["version"],))
+            display_title = pack["title"]
+            if pack["key"] == "ksm-health-continuity" and pack["version"] == "0.5.0" and display_title == "MediKristal — une médecine augmentée par la connaissance":
+                display_title = "Klinik et Pathos — une médecine augmentée par la connaissance"
+            self.pack_tree.insert("", "end", iid=iid, text=display_title, values=(pack["version"],))
         if selected_world and self.world_tree.exists(selected_world):
             self.world_tree.selection_set(selected_world)
         elif self.world_tree.get_children():
