@@ -1,3 +1,5 @@
+> **Consolidation du 24 décembre 2026 (correctifs locaux proposés) :** [contrat et limites](../status/2026-12-24-public-world-runtime-contract.md). Les procédures et preuves natives précédentes demeurent applicables.
+
 <!-- koa-multilingual-v6-20261129:begin -->
 > **Référence de développement multilingue :** [Architecture multilingue du dépôt](../MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](../CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
 <!-- koa-multilingual-v6-20261129:end -->
